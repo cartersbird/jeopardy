@@ -1,0 +1,297 @@
+/* Game Library & Visual Board Editor Styles */
+
+.page-shell {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(6, 12, 233, 0.22), transparent 45%),
+    var(--studio-bg);
+}
+
+.page-container {
+  inline-size: 100%;
+  max-inline-size: 1320px;
+  margin-inline: auto;
+  padding: 1.4rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0b1460 0%, #090e2b 70%);
+  border: 1px solid var(--studio-border-gold);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.brand-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  letter-spacing: 0.06em;
+  color: var(--j-gold);
+  text-shadow: 3px 3px 0 #000000;
+  line-height: 1;
+}
+
+.brand-subtitle {
+  margin: 0;
+  color: var(--studio-muted);
+  font-size: 0.92rem;
+}
+
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-radius: 12px;
+  background: var(--studio-panel);
+  border: 1px solid var(--studio-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.game-card h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.12rem;
+  color: #ffffff;
+}
+
+.game-card-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--studio-muted);
+}
+
+.game-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.stat-chip {
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(6, 12, 233, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.76rem;
+  color: #dce6ff;
+}
+
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--studio-border);
+}
+
+/* Visual Board Editor */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  background: #0a1026;
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.editor-title-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  padding: 0.42rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  min-inline-size: min(280px, 70vw);
+}
+
+.editor-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--studio-panel);
+  border: 1px solid var(--studio-border);
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(145px, 1fr));
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.editor-cat-input {
+  inline-size: 100%;
+  padding: 0.6rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  background: linear-gradient(180deg, #0c17ff 0%, var(--j-blue-deep) 100%);
+  color: #ffffff;
+  font-family: var(--font-category);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.editor-clue-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.65rem;
+  min-block-size: 108px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, #0b1480 0%, #060b3f 100%);
+  text-align: left;
+  transition: border-color 0.12s ease, transform 0.1s ease;
+}
+
+.editor-clue-cell:hover {
+  border-color: var(--j-gold);
+  transform: translateY(-1px);
+}
+
+.editor-clue-cell--empty {
+  background: #0a1026;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.editor-clue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  gap: 0.35rem;
+}
+
+.editor-clue-val {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--j-gold);
+}
+
+.editor-clue-preview {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: clip;
+  line-height: 1.3;
+}
+
+.editor-clue-cell--empty .editor-clue-preview {
+  color: var(--studio-muted);
+  font-style: italic;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.field input[type='text'],
+.field input[type='number'],
+.field input[type='url'],
+.field select,
+.field textarea {
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--studio-border);
+  background: #080d22;
+  color: #ffffff;
+}
+
+.field textarea {
+  min-block-size: 86px;
+  resize: vertical;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(255, 204, 0, 0.48);
+  background: rgba(6, 12, 233, 0.14);
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--studio-muted);
+}
+
+.dropzone--active {
+  border-color: var(--j-gold);
+  background: rgba(255, 204, 0, 0.14);
+}
+
+.alert-banner {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.16);
+  color: #fecaca;
+}
+
+.alert-banner--ok {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.14);
+  color: #bbf7d0;
+}

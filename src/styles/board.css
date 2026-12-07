@@ -1,0 +1,531 @@
+/* Classic TV Jeopardy Stage, Board Grid, Clue Overlay & Podium Scoreboard */
+
+.tv-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  background: radial-gradient(circle at 50% 30%, #09125a 0%, #030624 72%, #000000 100%);
+  padding: clamp(0.45rem, 1dvh, 0.9rem) clamp(0.5rem, 1.2dvw, 1.1rem);
+  gap: clamp(0.45rem, 1dvh, 0.85rem);
+  overflow: clip;
+}
+
+.tv-stage--projector {
+  block-size: 100dvh;
+}
+
+.tv-stage--single {
+  flex: 1 1 0%;
+  block-size: auto;
+  min-block-size: 0;
+}
+
+.tv-board-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  container: tvboard / size;
+}
+
+.tv-board-grid {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  grid-template-rows: minmax(68px, 1.05fr) repeat(var(--rows, 5), minmax(0, 1fr));
+  gap: clamp(4px, 0.55vw, 8px);
+  padding: clamp(4px, 0.55vw, 8px);
+  background: var(--j-black);
+  border: 3px solid var(--j-black);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgba(255, 204, 0, 0.24),
+    0 20px 44px rgba(0, 0, 0, 0.72);
+}
+
+@supports (font-size: 1cqi) {
+  .tv-board-grid {
+    gap: clamp(4px, 0.6cqi, 9px);
+    padding: clamp(4px, 0.6cqi, 9px);
+  }
+}
+
+.tv-category-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.35rem 0.5rem;
+  background: linear-gradient(180deg, #0b15ff 0%, var(--j-blue) 52%, var(--j-blue-deep) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 4px solid var(--j-black);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  overflow: clip;
+}
+
+.tv-category-title {
+  margin: 0;
+  color: var(--j-white);
+  font-family: var(--font-category);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+  font-size: clamp(0.8rem, 1.55vw, 1.65rem);
+}
+
+@supports (font-size: 1cqi) {
+  .tv-category-title {
+    font-size: clamp(0.75rem, min(1.85cqi, 4.1cqb), 1.65rem);
+  }
+}
+
+.tv-clue-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #0c17ff 0%, var(--j-blue) 55%, var(--j-blue-deep) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, filter 0.12s ease, background 0.18s ease;
+}
+
+.tv-clue-tile:hover:not(:disabled) {
+  filter: brightness(1.16);
+  transform: scale(1.012);
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 2px var(--j-gold),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.tv-clue-tile--used {
+  background: linear-gradient(180deg, #040755 0%, var(--j-blue-used) 100%);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.tv-clue-tile--used:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: none;
+}
+
+.tv-clue-tile--empty {
+  background: #030538;
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tv-clue-value {
+  color: var(--j-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-shadow:
+    2px 3px 0 #000000,
+    0 0 12px rgba(0, 0, 0, 0.45);
+  font-size: clamp(1.2rem, 3.1vw, 3.3rem);
+}
+
+@supports (font-size: 1cqi) {
+  .tv-clue-value {
+    font-size: clamp(1.1rem, min(4.2cqi, 7.6cqb), 3.6rem);
+  }
+}
+
+.tv-clue-tile--used .tv-clue-value {
+  opacity: 0;
+}
+
+.tv-clue-badges {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  display: inline-flex;
+  gap: 4px;
+  opacity: 0.72;
+  color: var(--j-gold);
+}
+
+/* Clue Full-Stage Overlay inside tv-board-shell */
+.clue-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.65rem, 2cqb, 1.5rem) clamp(1rem, 3.2cqi, 2.8rem);
+  gap: 0.55rem;
+  background: radial-gradient(circle at 50% 45%, #0b16ff 0%, var(--j-blue) 52%, #03066e 100%);
+  border: 4px solid var(--j-black);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 204, 0, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.88);
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clue-stage {
+    animation: clue-stage-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes clue-stage-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+.clue-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  padding-bottom: 0.65rem;
+}
+
+.clue-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.clue-stage-cat {
+  font-family: var(--font-category);
+  font-size: clamp(1rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #d6e2ff;
+}
+
+.clue-stage-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.6vw, 1.85rem);
+  color: var(--j-gold);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.clue-stage-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(255, 204, 0, 0.55);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--j-gold);
+}
+
+.clue-stage-timer-pill--low {
+  border-color: #ff6b6b;
+  color: #ff8787;
+}
+
+.clue-stage-body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  text-align: center;
+  gap: clamp(0.55rem, 1.5cqb, 1.15rem);
+  padding-block: 0.35rem;
+}
+
+.clue-stage-text {
+  margin: 0;
+  max-inline-size: 32ch;
+  color: var(--j-white);
+  font-family: var(--font-clue);
+  font-weight: 700;
+  line-height: 1.32;
+  text-wrap: balance;
+  text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.85);
+  font-size: clamp(1.35rem, 3.1vw, 3rem);
+}
+
+@supports (font-size: 1cqi) {
+  .clue-stage-text {
+    font-size: clamp(1.3rem, min(3.4cqi, 5.8cqb), 3.15rem);
+  }
+}
+
+.clue-stage-text--compact {
+  font-size: clamp(1.15rem, 2.3vw, 2.1rem);
+}
+
+@supports (font-size: 1cqi) {
+  .clue-stage-text--compact {
+    font-size: clamp(1.1rem, min(2.6cqi, 4.4cqb), 2.25rem);
+  }
+}
+
+.clue-stage-quote {
+  margin: 0;
+  max-inline-size: 44ch;
+  padding: 0.7rem 1.1rem;
+  border-inline-start: 4px solid var(--j-gold);
+  background: rgba(0, 0, 0, 0.34);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-clue);
+  font-style: italic;
+  color: #fff5cc;
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+}
+
+.clue-stage-media {
+  max-inline-size: min(760px, 90%);
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.clue-stage-media img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: min(17dvh, 130px);
+  border-radius: 10px;
+  border: 3px solid rgba(255, 204, 0, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  object-fit: contain;
+  background: #020412;
+}
+
+.clue-stage-media audio {
+  inline-size: min(460px, 100%);
+}
+
+.clue-stage-youtube {
+  inline-size: min(560px, 100%);
+  aspect-ratio: 16 / 9;
+  border: 3px solid rgba(255, 204, 0, 0.65);
+  border-radius: 10px;
+  overflow: clip;
+  background: #000;
+}
+
+.clue-stage-youtube iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.clue-stage-answer-box {
+  margin-top: 0.15rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.62);
+  border: 2px solid var(--j-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  max-inline-size: 40ch;
+}
+
+.clue-stage-answer-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--j-gold);
+  margin-bottom: 0.25rem;
+}
+
+.clue-stage-answer-text {
+  margin: 0;
+  font-family: var(--font-clue);
+  font-weight: 700;
+  color: #ffffff;
+  font-size: clamp(1.15rem, 2.4vw, 2.05rem);
+}
+
+.clue-stage-dd-splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clue-stage-dd-banner {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  letter-spacing: 0.08em;
+  color: var(--j-gold);
+  text-shadow: 4px 4px 0 #000000;
+  text-transform: uppercase;
+}
+
+.clue-stage-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.clue-timer-track {
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  overflow: clip;
+}
+
+.clue-timer-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--j-gold-dim), var(--j-gold-bright));
+  transition: inline-size 0.35s linear;
+}
+
+.clue-stage-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Classic Podium Scoreboard */
+.podium-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: clamp(0.4rem, 0.9vw, 0.8rem);
+  flex-shrink: 0;
+}
+
+.podium-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.32rem 0.55rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0d1654 0%, #050a29 100%);
+  border: 2px solid rgba(255, 204, 0, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  gap: 0.15rem;
+}
+
+.podium-name {
+  font-family: var(--font-category);
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-align: center;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-score {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.85rem);
+  line-height: 1.05;
+  color: var(--j-gold);
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.podium-score--negative {
+  color: #ff6b6b;
+}
+
+.podium-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+
+.podium-step-btn {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--j-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.podium-step-btn--plus:hover {
+  background: rgba(34, 197, 94, 0.32);
+  border-color: rgba(34, 197, 94, 0.7);
+}
+
+.podium-step-btn--minus:hover {
+  background: rgba(239, 68, 68, 0.32);
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.projector-fs-btn {
+  position: fixed;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  z-index: 40;
+  opacity: 0.15;
+  transition: opacity 0.2s ease;
+}
+
+.projector-fs-btn:hover,
+.projector-fs-btn:focus-visible {
+  opacity: 1;
+}
+
+/* Final Jeopardy Stage */
+.final-stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 45%, #0c17ff 0%, var(--j-blue) 55%, #03066e 100%);
+  border: 4px solid var(--j-black);
+  border-radius: 8px;
+  gap: 1.25rem;
+}
+
+.final-stage-badge {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  color: var(--j-gold);
+  text-transform: uppercase;
+}
+
+.final-stage-category {
+  font-family: var(--font-category);
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 2px 3px 0 #000;
+}

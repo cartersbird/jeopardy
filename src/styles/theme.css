@@ -1,0 +1,232 @@
+:root {
+  /* Authentic TV Jeopardy Palette */
+  --j-blue: #060ce9;
+  --j-blue-hi: #0d16ff;
+  --j-blue-deep: #040768;
+  --j-blue-used: #030547;
+  --j-gold: #ffcc00;
+  --j-gold-bright: #ffe047;
+  --j-gold-dim: #b89100;
+  --j-black: #000000;
+  --j-white: #ffffff;
+  --j-red: #ff4d4f;
+  --j-green: #22c55e;
+
+  /* Studio UI Surface Tokens */
+  --studio-bg: #070b1a;
+  --studio-panel: #0e1530;
+  --studio-panel-2: #141e44;
+  --studio-border: rgba(255, 255, 255, 0.14);
+  --studio-border-gold: rgba(255, 204, 0, 0.45);
+  --studio-text: #f3f6ff;
+  --studio-muted: #9fb0db;
+
+  /* Typography */
+  --font-display: 'Anton', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --font-category: 'Oswald', 'Arial Narrow', 'Helvetica Condensed', sans-serif;
+  --font-clue: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-block-size: 100dvh;
+  background: var(--studio-bg);
+  color: var(--studio-text);
+  font-family: var(--font-ui);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-block-size: 100dvh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--j-gold);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> Top-Layer Rules (modern-web-guidance) */
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--studio-border-gold);
+  border-radius: 14px;
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  max-inline-size: min(92dvw, 680px);
+  max-block-size: 88dvh;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition:
+      opacity 0.18s ease-out,
+      transform 0.18s ease-out,
+      display 0.18s ease-out,
+      overlay 0.18s ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(2, 5, 18, 0.78);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Shared Studio Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-panel-2);
+  color: var(--studio-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: #1d2a5c;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  background: var(--j-gold);
+  border-color: var(--j-gold-bright);
+  color: #060919;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: var(--j-gold-bright);
+  border-color: #fff2a8;
+}
+
+.btn-blue {
+  background: var(--j-blue);
+  border-color: #3d48ff;
+  color: var(--j-white);
+}
+
+.btn-blue:hover:not(:disabled) {
+  background: var(--j-blue-hi);
+}
+
+.btn-danger {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.36);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--studio-border);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.dialog-head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.dialog-body {
+  padding: 1.15rem 1.25rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--studio-border);
+}

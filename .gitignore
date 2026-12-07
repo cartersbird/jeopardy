@@ -1,0 +1,10 @@
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+
+# OS & editor artifacts
+.DS_Store
+*.local
+.env
+.env.*
