@@ -1,4 +1,15 @@
-import { Clock, Eye, EyeOff, Pause, Play, RotateCcw, Sparkles, X } from 'lucide-react';
+import {
+  Clock,
+  Eye,
+  EyeOff,
+  Music,
+  Pause,
+  Play,
+  RotateCcw,
+  SkipForward,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { formatScore } from '../lib/gameReducer';
 import type { Clue, Team } from '../types/game';
 
@@ -12,13 +23,18 @@ interface ClueStageProps {
   timerDuration: number;
   timerRemaining: number;
   timerRunning: boolean;
+  thinkMusicActive: boolean;
   teams: Team[];
+  activeTeamIndex: number;
+  clueTimedOutTeamIds: string[];
+  turnNotice: string | null;
   interactive: boolean;
   onRevealAnswer?: () => void;
   onHideAnswer?: () => void;
   onClose?: (markAnswered: boolean) => void;
   onToggleTimer?: () => void;
   onResetTimer?: () => void;
+  onNextTeam?: () => void;
   onAdjustScore?: (teamId: string, delta: number) => void;
   onSetDailyDoubleWager?: (wager: number) => void;
   onRevealDailyDouble?: () => void;
@@ -34,13 +50,18 @@ export function ClueStage({
   timerDuration,
   timerRemaining,
   timerRunning,
+  thinkMusicActive,
   teams,
+  activeTeamIndex,
+  clueTimedOutTeamIds,
+  turnNotice,
   interactive,
   onRevealAnswer,
   onHideAnswer,
   onClose,
   onToggleTimer,
   onResetTimer,
+  onNextTeam,
   onAdjustScore,
   onSetDailyDoubleWager,
   onRevealDailyDouble,
@@ -48,6 +69,7 @@ export function ClueStage({
   const timerPct = timerDuration > 0 ? Math.max(0, (timerRemaining / timerDuration) * 100) : 0;
   const hasMedia = Boolean(clue.media && clue.media.type !== 'none' && clue.media.url);
   const showDailyDoubleSplash = Boolean(clue.dailyDouble && !dailyDoubleRevealed);
+  const activeTeam = teams[activeTeamIndex] ?? teams[0];
 
   return (
     <section className="clue-stage" aria-label={`Active clue: ${categoryTitle} for $${displayValue}`}>
@@ -57,14 +79,29 @@ export function ClueStage({
           <span className="clue-stage-val">{formatScore(displayValue)}</span>
         </div>
 
-        <div
-          className={`clue-stage-timer-pill ${
-            timerRemaining <= 5 && timerRemaining > 0 ? 'clue-stage-timer-pill--low' : ''
-          }`}
-          aria-live="polite"
-        >
-          <Clock size={16} />
-          <span>{timerRemaining}s</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          {activeTeam && (
+            <span className="clue-stage-turn-badge" aria-live="polite">
+              Up now: <strong>{activeTeam.name}</strong>
+            </span>
+          )}
+
+          {thinkMusicActive && (
+            <span className="clue-stage-music-pill" title="Jeopardy Think! music playing">
+              <Music size={14} />
+              <span>Think!</span>
+            </span>
+          )}
+
+          <div
+            className={`clue-stage-timer-pill ${
+              timerRemaining <= 5 && timerRemaining > 0 ? 'clue-stage-timer-pill--low' : ''
+            }`}
+            aria-live="polite"
+          >
+            <Clock size={16} />
+            <span>{timerRemaining}s</span>
+          </div>
         </div>
       </header>
 
@@ -147,6 +184,12 @@ export function ClueStage({
       </div>
 
       <footer className="clue-stage-footer">
+        {turnNotice && (
+          <div className="clue-stage-turn-notice" role="status" aria-live="polite">
+            {turnNotice}
+          </div>
+        )}
+
         <div className="clue-timer-track" aria-hidden="true">
           <div className="clue-timer-fill" style={{ inlineSize: `${timerPct}%` }} />
         </div>
@@ -176,46 +219,56 @@ export function ClueStage({
                   <button type="button" className="btn btn-sm" onClick={onResetTimer} title="Reset timer">
                     <RotateCcw size={14} />
                   </button>
+
+                  {!answerRevealed && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={onNextTeam}
+                      title="Pass turn to next team and reset timer (N)"
+                    >
+                      <SkipForward size={14} />
+                      Next Team (N)
+                    </button>
+                  )}
                 </>
               )}
             </div>
 
             {!showDailyDoubleSplash && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-                {teams.map((team, idx) => (
-                  <div
-                    key={team.id}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.2rem',
-                      padding: '0.2rem 0.4rem',
-                      borderRadius: 8,
-                      background: 'rgba(0,0,0,0.45)',
-                      border: '1px solid rgba(255,255,255,0.16)',
-                    }}
-                  >
-                    <span style={{ fontSize: '0.74rem', fontWeight: 600, paddingInline: '0.2rem' }}>
-                      {idx + 1}. {team.name}
-                    </span>
-                    <button
-                      type="button"
-                      className="podium-step-btn podium-step-btn--plus"
-                      onClick={() => onAdjustScore?.(team.id, displayValue)}
-                      title={`Award $${displayValue} to ${team.name}`}
+                {teams.map((team, idx) => {
+                  const isCurrent = idx === activeTeamIndex;
+                  const timedOut = clueTimedOutTeamIds.includes(team.id);
+                  return (
+                    <div
+                      key={team.id}
+                      className={`clue-team-chip ${isCurrent ? 'clue-team-chip--active' : ''} ${
+                        timedOut ? 'clue-team-chip--missed' : ''
+                      }`}
                     >
-                      +${displayValue}
-                    </button>
-                    <button
-                      type="button"
-                      className="podium-step-btn podium-step-btn--minus"
-                      onClick={() => onAdjustScore?.(team.id, -displayValue)}
-                      title={`Deduct $${displayValue} from ${team.name}`}
-                    >
-                      -${displayValue}
-                    </button>
-                  </div>
-                ))}
+                      <span style={{ fontSize: '0.74rem', fontWeight: 600, paddingInline: '0.2rem' }}>
+                        {idx + 1}. {team.name}
+                      </span>
+                      <button
+                        type="button"
+                        className="podium-step-btn podium-step-btn--plus"
+                        onClick={() => onAdjustScore?.(team.id, displayValue)}
+                        title={`Award $${displayValue} to ${team.name}`}
+                      >
+                        +${displayValue}
+                      </button>
+                      <button
+                        type="button"
+                        className="podium-step-btn podium-step-btn--minus"
+                        onClick={() => onAdjustScore?.(team.id, -displayValue)}
+                        title={`Deduct $${displayValue} from ${team.name}`}
+                      >
+                        -${displayValue}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             )}
 

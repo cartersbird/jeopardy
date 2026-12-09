@@ -3,6 +3,7 @@ import { createStarterGame } from '../data/starterGame';
 import {
   addTeam,
   adjustScore,
+  advanceToNextTeamForClue,
   closeClue,
   createSession,
   formatScore,
@@ -11,6 +12,7 @@ import {
   resetBoard,
   revealAnswer,
   selectClue,
+  setActiveTeam,
   setDailyDoubleWager,
   switchRound,
   tickTimer,
@@ -18,6 +20,7 @@ import {
   undoLastScore,
 } from '../lib/gameReducer';
 import { extractYouTubeId, sanitizeMediaUrl } from '../lib/media';
+import { shouldPlayThinkMusic } from '../lib/sound';
 import {
   exportGameToCsv,
   exportGameToJson,
@@ -85,15 +88,82 @@ describe('gameReducer', () => {
     s = selectClue(s, 'round1', 0, 1);
     expect(s.activeClue?.clueId).toBe('r1-c1-2');
     expect(s.answerRevealed).toBe(false);
+    expect(s.timerRunning).toBe(true);
+    expect(shouldPlayThinkMusic(s)).toBe(true);
     expect(getActiveClueValue(s)).toBe(400);
 
     s = revealAnswer(s, true);
     expect(s.answerRevealed).toBe(true);
+    expect(s.timerRunning).toBe(false);
+    expect(shouldPlayThinkMusic(s)).toBe(false);
 
     s = closeClue(s, true);
     expect(s.activeClue).toBeNull();
     expect(s.answerRevealed).toBe(false);
     expect(s.answeredClueIds).toContain('r1-c1-2');
+    expect(shouldPlayThinkMusic(s)).toBe(false);
+  });
+
+  it('auto-passes turn to the next team on timeout and stops once all teams time out', () => {
+    const game = createStarterGame();
+    let s = createSession(game);
+    s = { ...s, timerDuration: 2, timerRemaining: 2 };
+
+    s = selectClue(s, 'round1', 0, 0);
+    expect(s.activeTeamIndex).toBe(0);
+    expect(s.timerRunning).toBe(true);
+    expect(s.timerRemaining).toBe(2);
+
+    // 1 second left -> still Team 1
+    s = tickTimer(s);
+    expect(s.timerRemaining).toBe(1);
+    expect(s.activeTeamIndex).toBe(0);
+
+    // Timeout -> passes to Team 2 with fresh 2s clock
+    s = tickTimer(s);
+    expect(s.activeTeamIndex).toBe(1);
+    expect(s.timerRemaining).toBe(2);
+    expect(s.timerRunning).toBe(true);
+    expect(s.clueTimedOutTeamIds).toEqual([s.teams[0].id]);
+    expect(s.turnNotice).toContain('Team 2');
+
+    // Timeout Team 2 -> passes to Team 3
+    s = tickTimer(s);
+    s = tickTimer(s);
+    expect(s.activeTeamIndex).toBe(2);
+    expect(s.timerRemaining).toBe(2);
+    expect(s.timerRunning).toBe(true);
+
+    // Timeout Team 3 -> all teams timed out, timer stops
+    s = tickTimer(s);
+    s = tickTimer(s);
+    expect(s.timerRemaining).toBe(0);
+    expect(s.timerRunning).toBe(false);
+    expect(s.turnNotice).toContain('all teams');
+  });
+
+  it('handles manual turn passing and scoring turn transitions', () => {
+    const game = createStarterGame();
+    let s = createSession(game);
+    s = selectClue(s, 'round1', 0, 0);
+
+    // Wrong answer deducts points and passes to Team 2 with reset timer
+    s = adjustScore(s, s.teams[0].id, -200, 'Incorrect');
+    expect(s.activeTeamIndex).toBe(1);
+    expect(s.timerRunning).toBe(true);
+    expect(s.timerRemaining).toBe(s.timerDuration);
+
+    // Manual pass moves to Team 3
+    s = advanceToNextTeamForClue(s, 'manual');
+    expect(s.activeTeamIndex).toBe(2);
+
+    // Correct answer awards points, stops timer, and gives control to Team 3
+    s = adjustScore(s, s.teams[2].id, 200, 'Correct');
+    expect(s.timerRunning).toBe(false);
+    expect(s.activeTeamIndex).toBe(2);
+
+    s = setActiveTeam(s, 0);
+    expect(s.activeTeamIndex).toBe(0);
   });
 
   it('tracks scoring, negative balances, and undo history accurately', () => {
@@ -128,6 +198,7 @@ describe('gameReducer', () => {
 
     s = selectClue(s, 'round1', 0, 0);
     expect(s.dailyDoubleRevealed).toBe(false);
+    expect(s.timerRunning).toBe(false);
     s = setDailyDoubleWager(s, 1500);
     expect(getActiveClueValue(s)).toBe(1500);
 

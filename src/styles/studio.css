@@ -265,6 +265,11 @@
   border: 1px solid var(--studio-border);
 }
 
+.host-team-row--active {
+  border-color: var(--j-gold);
+  background: rgba(255, 204, 0, 0.08);
+}
+
 .host-team-name {
   display: flex;
   align-items: center;
@@ -278,11 +283,17 @@
   inline-size: 22px;
   block-size: 22px;
   border-radius: 5px;
+  border: 0;
   background: rgba(255, 255, 255, 0.09);
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--studio-muted);
   flex-shrink: 0;
+}
+
+.team-hotkey--active {
+  background: var(--j-gold);
+  color: #060919;
 }
 
 .host-team-name input {

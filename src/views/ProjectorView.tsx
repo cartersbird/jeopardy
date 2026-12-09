@@ -4,24 +4,44 @@ import { BoardGrid } from '../components/BoardGrid';
 import { ClueStage } from '../components/ClueStage';
 import { Scoreboard } from '../components/Scoreboard';
 import { getActiveClueObject, getActiveClueValue } from '../lib/gameReducer';
-import { soundEngine } from '../lib/sound';
+import { shouldPlayThinkMusic, soundEngine } from '../lib/sound';
 import { loadAudioPrefs, loadLiveSession } from '../lib/storage';
 import {
   createSyncChannel,
   postSyncMessage,
+  subscribeStorageAudioPrefsSync,
   subscribeStorageSessionSync,
   type SyncMessage,
 } from '../lib/sync';
-import type { LiveSessionState } from '../types/game';
+import type { AudioPrefs, LiveSessionState } from '../types/game';
 
 export function ProjectorView() {
   const [session, setSession] = useState<LiveSessionState | null>(() => loadLiveSession());
+  const [audioPrefs, setAudioPrefs] = useState<AudioPrefs>(() => loadAudioPrefs());
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
-    const prefs = loadAudioPrefs();
-    soundEngine.setMuted(prefs.muted);
-    soundEngine.setVolume(prefs.volume);
+    soundEngine.setMuted(audioPrefs.muted);
+    soundEngine.setVolume(audioPrefs.volume);
+  }, [audioPrefs]);
+
+  const thinkMusicDesired =
+    Boolean(session && shouldPlayThinkMusic(session)) &&
+    audioPrefs.thinkMusicEnabled &&
+    !audioPrefs.muted;
+
+  useEffect(() => {
+    if (thinkMusicDesired && audioPrefs.target === 'projector') {
+      soundEngine.startThinkMusic();
+    } else {
+      soundEngine.stopThinkMusic();
+    }
+  }, [thinkMusicDesired, audioPrefs.target]);
+
+  useEffect(() => {
+    return () => {
+      soundEngine.stopThinkMusic();
+    };
   }, []);
 
   useEffect(() => {
@@ -33,6 +53,8 @@ export function ProjectorView() {
         if (!msg) return;
         if (msg.type === 'STATE_SYNC') {
           setSession(msg.payload);
+        } else if (msg.type === 'AUDIO_PREFS_SYNC') {
+          setAudioPrefs(msg.payload);
         } else if (msg.type === 'SOUND_CUE') {
           const prefs = loadAudioPrefs();
           soundEngine.setMuted(prefs.muted);
@@ -55,10 +77,14 @@ export function ProjectorView() {
     const unsubStorage = subscribeStorageSessionSync((next) => {
       setSession(next);
     });
+    const unsubAudio = subscribeStorageAudioPrefsSync((nextPrefs) => {
+      setAudioPrefs(nextPrefs);
+    });
 
     return () => {
       window.clearInterval(helloInterval);
       unsubStorage();
+      unsubAudio();
       channel?.close();
     };
   }, []);
@@ -168,7 +194,11 @@ export function ProjectorView() {
             timerDuration={session.timerDuration}
             timerRemaining={session.timerRemaining}
             timerRunning={session.timerRunning}
+            thinkMusicActive={thinkMusicDesired}
             teams={session.teams}
+            activeTeamIndex={session.activeTeamIndex}
+            clueTimedOutTeamIds={session.clueTimedOutTeamIds}
+            turnNotice={session.turnNotice}
             interactive={false}
           />
         )}
@@ -176,6 +206,7 @@ export function ProjectorView() {
 
       <Scoreboard
         teams={session.teams}
+        activeTeamIndex={session.activeTeamIndex}
         stepAmount={getActiveClueValue(session) || (session.currentRound === 'round2' ? 400 : 200)}
         interactive={false}
       />

@@ -15,6 +15,7 @@ const DEFAULT_AUDIO_PREFS: AudioPrefs = {
   muted: false,
   volume: 0.7,
   target: 'host',
+  thinkMusicEnabled: true,
 };
 
 function hasStorage(): boolean {
@@ -117,7 +118,16 @@ export function loadLiveSession(): LiveSessionState | null {
       window.localStorage.removeItem(SESSION_STORAGE_KEY);
       return null;
     }
-    return session;
+    const teamsLen = Array.isArray(session.teams) ? session.teams.length : 0;
+    const rawIdx = typeof session.activeTeamIndex === 'number' ? session.activeTeamIndex : 0;
+    return {
+      ...session,
+      activeTeamIndex: teamsLen > 0 ? Math.max(0, Math.min(teamsLen - 1, rawIdx)) : 0,
+      clueTimedOutTeamIds: Array.isArray(session.clueTimedOutTeamIds)
+        ? session.clueTimedOutTeamIds
+        : [],
+      turnNotice: typeof session.turnNotice === 'string' ? session.turnNotice : null,
+    };
   } catch {
     return null;
   }
@@ -151,6 +161,7 @@ export function loadAudioPrefs(): AudioPrefs {
       muted: Boolean(parsed.muted),
       volume: typeof parsed.volume === 'number' ? Math.min(1, Math.max(0, parsed.volume)) : 0.7,
       target: parsed.target === 'projector' ? 'projector' : 'host',
+      thinkMusicEnabled: parsed.thinkMusicEnabled !== false,
     };
   } catch {
     return DEFAULT_AUDIO_PREFS;

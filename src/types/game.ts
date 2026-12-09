@@ -80,6 +80,7 @@ export interface AudioPrefs {
   muted: boolean;
   volume: number;
   target: AudioTarget;
+  thinkMusicEnabled: boolean;
 }
 
 export interface ActiveClueRef {
@@ -100,6 +101,9 @@ export interface LiveSessionState {
   dailyDoubleRevealed: boolean;
   finalRevealed: boolean;
   teams: Team[];
+  activeTeamIndex: number;
+  clueTimedOutTeamIds: string[];
+  turnNotice: string | null;
   scoreHistory: ScoreAction[];
   timerDuration: number;
   timerRemaining: number;

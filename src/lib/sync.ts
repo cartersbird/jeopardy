@@ -1,10 +1,11 @@
-import { SESSION_STORAGE_KEY } from './storage';
-import type { LiveSessionState, SoundCue } from '../types/game';
+import { AUDIO_PREFS_STORAGE_KEY, SESSION_STORAGE_KEY } from './storage';
+import type { AudioPrefs, LiveSessionState, SoundCue } from '../types/game';
 
 export const SYNC_CHANNEL_NAME = 'jeopardy-live-sync-v1';
 
 export type SyncMessage =
   | { type: 'STATE_SYNC'; payload: LiveSessionState }
+  | { type: 'AUDIO_PREFS_SYNC'; payload: AudioPrefs }
   | { type: 'PROJECTOR_HELLO'; timestamp: number }
   | { type: 'HOST_PING'; timestamp: number }
   | { type: 'SOUND_CUE'; cue: SoundCue; timestamp: number };
@@ -36,6 +37,23 @@ export function subscribeStorageSessionSync(
     try {
       const parsed = JSON.parse(event.newValue) as LiveSessionState;
       onSession(parsed);
+    } catch {
+      // Ignore malformed storage values
+    }
+  };
+  window.addEventListener('storage', handler);
+  return () => window.removeEventListener('storage', handler);
+}
+
+export function subscribeStorageAudioPrefsSync(
+  onPrefs: (prefs: AudioPrefs) => void
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const handler = (event: StorageEvent) => {
+    if (event.key !== AUDIO_PREFS_STORAGE_KEY || !event.newValue) return;
+    try {
+      const parsed = JSON.parse(event.newValue) as AudioPrefs;
+      onPrefs(parsed);
     } catch {
       // Ignore malformed storage values
     }

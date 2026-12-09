@@ -8,11 +8,13 @@ import {
   EyeOff,
   HelpCircle,
   Monitor,
+  Music,
   Pause,
   Pencil,
   Play,
   Plus,
   RotateCcw,
+  SkipForward,
   Sparkles,
   Trash2,
   Undo2,
@@ -28,6 +30,7 @@ import { ShortcutsDialog } from '../components/ShortcutsDialog';
 import {
   addTeam,
   adjustScore,
+  advanceToNextTeamForClue,
   closeClue,
   formatScore,
   getActiveClueObject,
@@ -39,6 +42,7 @@ import {
   revealAnswer,
   revealDailyDoubleClue,
   selectClue,
+  setActiveTeam,
   setDailyDoubleWager,
   setFinalRevealed,
   setTeamScore,
@@ -49,7 +53,7 @@ import {
   toggleTimer,
   undoLastScore,
 } from '../lib/gameReducer';
-import { soundEngine } from '../lib/sound';
+import { shouldPlayThinkMusic, soundEngine } from '../lib/sound';
 import { loadAudioPrefs, saveAudioPrefs, saveLiveSession } from '../lib/storage';
 import {
   createSyncChannel,
@@ -115,12 +119,36 @@ export function PlayView({
     [onSessionChange]
   );
 
-  // Sync audio prefs to sound engine and localStorage
+  // Sync audio prefs to sound engine, localStorage, and Projector window
   useEffect(() => {
     soundEngine.setMuted(audioPrefs.muted);
     soundEngine.setVolume(audioPrefs.volume);
     saveAudioPrefs(audioPrefs);
+    postSyncMessage(channelRef.current, {
+      type: 'AUDIO_PREFS_SYNC',
+      payload: audioPrefs,
+    });
   }, [audioPrefs]);
+
+  // Declaratively run or stop classic Jeopardy Think! music on Host
+  const thinkMusicDesired =
+    shouldPlayThinkMusic(session) &&
+    audioPrefs.thinkMusicEnabled &&
+    !audioPrefs.muted;
+
+  useEffect(() => {
+    if (thinkMusicDesired && audioPrefs.target === 'host') {
+      soundEngine.startThinkMusic();
+    } else {
+      soundEngine.stopThinkMusic();
+    }
+  }, [thinkMusicDesired, audioPrefs.target]);
+
+  useEffect(() => {
+    return () => {
+      soundEngine.stopThinkMusic();
+    };
+  }, []);
 
   // Setup BroadcastChannel and initial sync
   useEffect(() => {
@@ -135,12 +163,14 @@ export function PlayView({
           setProjectorLastSeen(Date.now());
           setProjectorConnected(true);
           postSyncMessage(ch, { type: 'STATE_SYNC', payload: sessionRef.current });
+          postSyncMessage(ch, { type: 'AUDIO_PREFS_SYNC', payload: audioPrefsRef.current });
         }
       };
     }
 
     saveLiveSession(sessionRef.current);
     postSyncMessage(ch, { type: 'STATE_SYNC', payload: sessionRef.current });
+    postSyncMessage(ch, { type: 'AUDIO_PREFS_SYNC', payload: audioPrefsRef.current });
     postSyncMessage(ch, { type: 'HOST_PING', timestamp: Date.now() });
 
     return () => {
@@ -159,16 +189,17 @@ export function PlayView({
     return () => window.clearInterval(interval);
   }, [projectorLastSeen]);
 
-  // Countdown timer loop
+  // Countdown timer loop with automatic turn passing on expiration
   useEffect(() => {
     if (!session.timerRunning) return;
     const interval = window.setInterval(() => {
       const curr = sessionRef.current;
       if (!curr.timerRunning) return;
       const next = tickTimer(curr);
-      if (next.timerRemaining === 0) {
+      const timedOut = next.clueTimedOutTeamIds.length > curr.clueTimedOutTeamIds.length;
+      if (timedOut) {
         playCue('timesUp');
-      } else if (next.timerRemaining <= 5) {
+      } else if (!audioPrefsRef.current.thinkMusicEnabled && next.timerRemaining <= 5 && next.timerRemaining > 0) {
         playCue('timerTick');
       }
       commitSession(next);
@@ -204,6 +235,11 @@ export function PlayView({
     [commitSession]
   );
 
+  const handleNextTeam = useCallback(() => {
+    soundEngine.unlock();
+    commitSession(advanceToNextTeamForClue(sessionRef.current, 'manual'));
+  }, [commitSession]);
+
   const handleAdjustScore = useCallback(
     (teamId: string, delta: number) => {
       soundEngine.unlock();
@@ -227,6 +263,7 @@ export function PlayView({
       setPopupBlockedUrl(null);
       setSubMode('host');
       postSyncMessage(channelRef.current, { type: 'STATE_SYNC', payload: session });
+      postSyncMessage(channelRef.current, { type: 'AUDIO_PREFS_SYNC', payload: audioPrefs });
     } else {
       setPopupBlockedUrl(res.url);
     }
@@ -264,6 +301,11 @@ export function PlayView({
         commitSession(toggleTimer(curr));
         return;
       }
+      if (key === 'n' && curr.activeClue && !curr.answerRevealed) {
+        e.preventDefault();
+        handleNextTeam();
+        return;
+      }
       if (key === 'z' && curr.scoreHistory.length > 0) {
         e.preventDefault();
         commitSession(undoLastScore(curr));
@@ -288,7 +330,7 @@ export function PlayView({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [commitSession, handleAdjustScore, handleCloseClue, handleRevealAnswer]);
+  }, [commitSession, handleAdjustScore, handleCloseClue, handleNextTeam, handleRevealAnswer]);
 
   const activeClue = getActiveClueObject(session);
   const activeValue = getActiveClueValue(session);
@@ -395,6 +437,53 @@ export function PlayView({
             {projectorConnected ? 'Projector Live' : 'Projector Off'}
           </span>
 
+          <label
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.3rem',
+              fontSize: '0.8rem',
+              color: 'var(--studio-muted)',
+            }}
+            title="Countdown timer per team"
+          >
+            <Clock size={14} color="var(--j-gold)" />
+            <select
+              aria-label="Question timer duration"
+              value={session.timerDuration}
+              onChange={(e) =>
+                commitSession(setTimerDuration(session, Number(e.target.value)))
+              }
+              style={{
+                background: '#080d22',
+                border: '1px solid var(--studio-border)',
+                borderRadius: 6,
+                padding: '0.24rem 0.45rem',
+                fontSize: '0.8rem',
+              }}
+            >
+              <option value={10}>10s</option>
+              <option value={15}>15s</option>
+              <option value={20}>20s</option>
+              <option value={30}>30s</option>
+              <option value={45}>45s</option>
+            </select>
+          </label>
+
+          <button
+            type="button"
+            className={`btn btn-sm ${audioPrefs.thinkMusicEnabled ? 'btn-blue' : ''}`}
+            aria-pressed={audioPrefs.thinkMusicEnabled}
+            onClick={() => {
+              soundEngine.unlock();
+              setAudioPrefs((p) => ({ ...p, thinkMusicEnabled: !p.thinkMusicEnabled }));
+            }}
+            title="Toggle automatic Jeopardy Think! music when a clue opens"
+          >
+            <Music size={14} />
+            Music {audioPrefs.thinkMusicEnabled ? 'On' : 'Off'}
+          </button>
+
           <button
             type="button"
             className="btn btn-sm"
@@ -411,7 +500,7 @@ export function PlayView({
             max={1}
             step={0.05}
             value={audioPrefs.volume}
-            aria-label="Sound effects volume"
+            aria-label="Sound effects and music volume"
             className="audio-range"
             onChange={(e) =>
               setAudioPrefs((p) => ({ ...p, volume: Number(e.target.value), muted: false }))
@@ -522,13 +611,18 @@ export function PlayView({
                 timerDuration={session.timerDuration}
                 timerRemaining={session.timerRemaining}
                 timerRunning={session.timerRunning}
+                thinkMusicActive={thinkMusicDesired}
                 teams={session.teams}
+                activeTeamIndex={session.activeTeamIndex}
+                clueTimedOutTeamIds={session.clueTimedOutTeamIds}
+                turnNotice={session.turnNotice}
                 interactive={true}
                 onRevealAnswer={() => handleRevealAnswer(true)}
                 onHideAnswer={() => handleRevealAnswer(false)}
                 onClose={handleCloseClue}
                 onToggleTimer={() => commitSession(toggleTimer(session))}
                 onResetTimer={() => commitSession(resetTimer(session))}
+                onNextTeam={handleNextTeam}
                 onAdjustScore={handleAdjustScore}
                 onSetDailyDoubleWager={(w) => commitSession(setDailyDoubleWager(session, w))}
                 onRevealDailyDouble={() => commitSession(revealDailyDoubleClue(session))}
@@ -538,9 +632,11 @@ export function PlayView({
 
           <Scoreboard
             teams={session.teams}
+            activeTeamIndex={session.activeTeamIndex}
             stepAmount={activeValue || (session.currentRound === 'round2' ? 400 : 200)}
             interactive={true}
             onAdjustScore={handleAdjustScore}
+            onSelectActiveTeam={(idx) => commitSession(setActiveTeam(session, idx))}
           />
         </main>
       ) : (
@@ -555,7 +651,7 @@ export function PlayView({
                     : 'Round 1: Jeopardy!'}
               </h2>
               <span style={{ fontSize: '0.82rem', color: 'var(--studio-muted)' }}>
-                Click any tile to project it • Right-click or Shift-click? Use toggle below to mark used
+                Click any tile to project it — Think! music &amp; timer start automatically
               </span>
             </div>
 
@@ -711,29 +807,10 @@ export function PlayView({
             <section className="host-panel">
               <div className="host-panel-head">
                 <h2>Active Clue Inspector</h2>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Clock size={14} color="var(--j-gold)" />
-                  <select
-                    aria-label="Timer duration"
-                    value={session.timerDuration}
-                    onChange={(e) =>
-                      commitSession(setTimerDuration(session, Number(e.target.value)))
-                    }
-                    style={{
-                      background: '#080d22',
-                      border: '1px solid var(--studio-border)',
-                      borderRadius: 6,
-                      padding: '0.2rem 0.45rem',
-                      fontSize: '0.8rem',
-                    }}
-                  >
-                    <option value={10}>10s</option>
-                    <option value={15}>15s</option>
-                    <option value={20}>20s</option>
-                    <option value={30}>30s</option>
-                    <option value={45}>45s</option>
-                  </select>
-                </div>
+                <span className="clue-stage-turn-badge">
+                  Up now:{' '}
+                  <strong>{session.teams[session.activeTeamIndex]?.name ?? 'Team 1'}</strong>
+                </span>
               </div>
 
               {activeClue && activeCategory ? (
@@ -758,6 +835,12 @@ export function PlayView({
                       {session.timerRemaining}s
                     </span>
                   </div>
+
+                  {session.turnNotice && (
+                    <div className="clue-stage-turn-notice" role="status">
+                      {session.turnNotice}
+                    </div>
+                  )}
 
                   {activeClue.dailyDouble && !session.dailyDoubleRevealed && (
                     <div
@@ -861,6 +944,18 @@ export function PlayView({
                       <RotateCcw size={14} />
                     </button>
 
+                    {!session.answerRevealed && (
+                      <button
+                        type="button"
+                        className="btn btn-sm"
+                        onClick={handleNextTeam}
+                        title="Pass turn to next team & reset timer (N)"
+                      >
+                        <SkipForward size={14} />
+                        Next Team (N)
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       className="btn btn-blue btn-sm"
@@ -928,13 +1023,22 @@ export function PlayView({
                   const step =
                     activeValue || (session.currentRound === 'round2' ? 400 : 200);
                   const isEditingScore = editingTeamScoreId === team.id;
+                  const isActiveTeam = idx === session.activeTeamIndex;
 
                   return (
-                    <div key={team.id} className="host-team-row">
+                    <div
+                      key={team.id}
+                      className={`host-team-row ${isActiveTeam ? 'host-team-row--active' : ''}`}
+                    >
                       <div className="host-team-name">
-                        <span className="team-hotkey" title={`Press ${idx + 1} to award`}>
+                        <button
+                          type="button"
+                          className={`team-hotkey ${isActiveTeam ? 'team-hotkey--active' : ''}`}
+                          onClick={() => commitSession(setActiveTeam(session, idx))}
+                          title={`Click to set ${team.name} as active turn (Shortcut ${idx + 1} awards)`}
+                        >
                           {idx + 1}
-                        </span>
+                        </button>
                         <input
                           type="text"
                           aria-label={`Team ${idx + 1} name`}

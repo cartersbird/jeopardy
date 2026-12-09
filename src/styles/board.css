@@ -244,6 +244,66 @@
   color: #ff8787;
 }
 
+.clue-stage-turn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 204, 0, 0.16);
+  border: 1px solid rgba(255, 204, 0, 0.65);
+  color: #fff6cc;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.clue-stage-turn-badge strong {
+  color: var(--j-gold);
+}
+
+.clue-stage-music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  color: #86efac;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.clue-stage-turn-notice {
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(255, 204, 0, 0.75);
+  color: #fef08a;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.clue-team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.clue-team-chip--active {
+  border-color: var(--j-gold);
+  background: rgba(255, 204, 0, 0.14);
+}
+
+.clue-team-chip--missed {
+  opacity: 0.62;
+}
+
 .clue-stage-body {
   flex: 1 1 auto;
   min-block-size: 0;
@@ -429,6 +489,37 @@
   border: 2px solid rgba(255, 204, 0, 0.36);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   gap: 0.15rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.podium-card--active {
+  border-color: var(--j-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 18px rgba(255, 204, 0, 0.28);
+}
+
+.podium-name-btn,
+.podium-name-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  max-inline-size: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.podium-turn-pill {
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  background: var(--j-gold);
+  color: #060919;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
 }
 
 .podium-name {

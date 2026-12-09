@@ -10,10 +10,11 @@ const SHORTCUTS: Array<{ keys: string; action: string }> = [
   { keys: 'Space', action: 'Reveal / hide answer on active clue' },
   { keys: 'Esc', action: 'Close active clue and mark it answered' },
   { keys: 'T', action: 'Start or pause the countdown timer' },
+  { keys: 'N', action: 'Pass turn to next team & reset timer' },
   { keys: '1 – 6', action: 'Award active clue value to Team 1–6' },
   { keys: 'Shift + 1 – 6', action: 'Deduct active clue value from Team 1–6' },
   { keys: 'Z', action: 'Undo last score adjustment' },
-  { keys: 'M', action: 'Mute / unmute sound effects' },
+  { keys: 'M', action: 'Mute / unmute sound effects & music' },
 ];
 
 export function ShortcutsDialog({ open, onClose }: ShortcutsDialogProps) {

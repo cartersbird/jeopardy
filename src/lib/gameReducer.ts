@@ -47,6 +47,9 @@ export function createSession(game: JeopardyGame, existingTeams?: Team[]): LiveS
     dailyDoubleRevealed: false,
     finalRevealed: false,
     teams,
+    activeTeamIndex: 0,
+    clueTimedOutTeamIds: [],
+    turnNotice: null,
     scoreHistory: [],
     timerDuration: DEFAULT_TIMER_SECONDS,
     timerRemaining: DEFAULT_TIMER_SECONDS,
@@ -70,6 +73,83 @@ export function getActiveClueValue(state: LiveSessionState): number {
     return state.dailyDoubleWager;
   }
   return clue.value;
+}
+
+export function setActiveTeam(state: LiveSessionState, teamIndex: number): LiveSessionState {
+  if (state.teams.length === 0) return state;
+  const safeIndex = Math.max(0, Math.min(state.teams.length - 1, Math.round(teamIndex)));
+  return {
+    ...state,
+    activeTeamIndex: safeIndex,
+    turnNotice: null,
+    lastUpdated: Date.now(),
+  };
+}
+
+function findNextEligibleTeamIndex(
+  teams: Team[],
+  currentIndex: number,
+  excludedTeamIds: string[]
+): number | null {
+  if (teams.length === 0) return null;
+  for (let offset = 1; offset <= teams.length; offset += 1) {
+    const idx = (currentIndex + offset) % teams.length;
+    if (!excludedTeamIds.includes(teams[idx].id)) {
+      return idx;
+    }
+  }
+  return null;
+}
+
+export function advanceToNextTeamForClue(
+  state: LiveSessionState,
+  reason: 'timeout' | 'incorrect' | 'manual' = 'manual',
+  actingTeamId?: string
+): LiveSessionState {
+  if (state.teams.length === 0) return state;
+
+  const currentIdx = Math.max(0, Math.min(state.teams.length - 1, state.activeTeamIndex));
+  const actorIdx = actingTeamId
+    ? state.teams.findIndex((t) => t.id === actingTeamId)
+    : currentIdx;
+  const effectiveIdx = actorIdx >= 0 ? actorIdx : currentIdx;
+  const actorTeam = state.teams[effectiveIdx];
+
+  const excluded =
+    actorTeam && !state.clueTimedOutTeamIds.includes(actorTeam.id)
+      ? [...state.clueTimedOutTeamIds, actorTeam.id]
+      : state.clueTimedOutTeamIds;
+
+  const nextIdx = findNextEligibleTeamIndex(state.teams, effectiveIdx, excluded);
+  if (nextIdx !== null) {
+    const nextTeam = state.teams[nextIdx];
+    const prefix =
+      reason === 'timeout'
+        ? `Time's up for ${actorTeam.name}!`
+        : reason === 'incorrect'
+          ? `${actorTeam.name} missed!`
+          : `Turn passed from ${actorTeam.name}.`;
+
+    return {
+      ...state,
+      activeTeamIndex: nextIdx,
+      clueTimedOutTeamIds: excluded,
+      timerRemaining: state.timerDuration,
+      timerRunning: Boolean(state.activeClue && state.dailyDoubleRevealed && !state.answerRevealed),
+      turnNotice: `${prefix} Up now: ${nextTeam.name}`,
+      lastUpdated: Date.now(),
+    };
+  }
+
+  return {
+    ...state,
+    activeTeamIndex: (effectiveIdx + 1) % state.teams.length,
+    clueTimedOutTeamIds: excluded,
+    timerRemaining: 0,
+    timerRunning: false,
+    turnNotice: "Time's up for all teams! Reveal the answer or close the clue.",
+    lastUpdated: Date.now(),
+  };
 }
 
 export function selectClue(
@@ -96,8 +176,10 @@ export function selectClue(
     answerRevealed: false,
     dailyDoubleWager: clue.dailyDouble ? clue.value : null,
     dailyDoubleRevealed: !clue.dailyDouble,
+    clueTimedOutTeamIds: [],
+    turnNotice: null,
     timerRemaining: state.timerDuration,
-    timerRunning: false,
+    timerRunning: !clue.dailyDouble,
     lastUpdated: Date.now(),
   };
 }
@@ -118,6 +200,8 @@ export function revealDailyDoubleClue(state: LiveSessionState): LiveSessionState
   return {
     ...state,
     dailyDoubleRevealed: true,
+    timerRemaining: state.timerDuration,
+    timerRunning: true,
     lastUpdated: Date.now(),
   };
 }
@@ -131,6 +215,7 @@ export function revealAnswer(
     ...state,
     answerRevealed: revealed,
     timerRunning: false,
+    turnNotice: revealed ? null : state.turnNotice,
     lastUpdated: Date.now(),
   };
 }
@@ -152,6 +237,8 @@ export function closeClue(
     answerRevealed: false,
     dailyDoubleWager: null,
     dailyDoubleRevealed: false,
+    clueTimedOutTeamIds: [],
+    turnNotice: null,
     answeredClueIds,
     timerRunning: false,
     timerRemaining: state.timerDuration,
@@ -181,8 +268,9 @@ export function adjustScore(
   reason = 'Score update'
 ): LiveSessionState {
   if (!Number.isFinite(delta) || delta === 0) return state;
-  const team = state.teams.find((t) => t.id === teamId);
-  if (!team) return state;
+  const teamIdx = state.teams.findIndex((t) => t.id === teamId);
+  if (teamIdx < 0) return state;
+  const team = state.teams[teamIdx];
 
   const previousScore = team.score;
   const newScore = previousScore + Math.round(delta);
@@ -197,12 +285,27 @@ export function adjustScore(
     timestamp: Date.now(),
   };
 
-  return {
+  let nextState: LiveSessionState = {
     ...state,
     teams: state.teams.map((t) => (t.id === teamId ? { ...t, score: newScore } : t)),
     scoreHistory: [...state.scoreHistory.slice(-49), action],
     lastUpdated: Date.now(),
   };
+
+  if (state.activeClue && !state.answerRevealed) {
+    if (delta > 0) {
+      nextState = {
+        ...nextState,
+        activeTeamIndex: teamIdx,
+        timerRunning: false,
+        turnNotice: `${team.name} answered correctly!`,
+      };
+    } else if (delta < 0) {
+      nextState = advanceToNextTeamForClue(nextState, 'incorrect', teamId);
+    }
+  }
+
+  return nextState;
 }
 
 export function setTeamScore(
@@ -262,9 +365,12 @@ export function addTeam(state: LiveSessionState, name?: string): LiveSessionStat
 
 export function removeTeam(state: LiveSessionState, teamId: string): LiveSessionState {
   if (state.teams.length <= 2) return state;
+  const nextTeams = state.teams.filter((t) => t.id !== teamId);
   return {
     ...state,
-    teams: state.teams.filter((t) => t.id !== teamId),
+    teams: nextTeams,
+    activeTeamIndex: Math.min(state.activeTeamIndex, nextTeams.length - 1),
+    clueTimedOutTeamIds: state.clueTimedOutTeamIds.filter((id) => id !== teamId),
     lastUpdated: Date.now(),
   };
 }
@@ -280,6 +386,8 @@ export function switchRound(state: LiveSessionState, round: RoundKey): LiveSessi
     answerRevealed: false,
     dailyDoubleWager: null,
     dailyDoubleRevealed: false,
+    clueTimedOutTeamIds: [],
+    turnNotice: null,
     finalRevealed: false,
     timerRunning: false,
     timerRemaining: state.timerDuration,
@@ -299,6 +407,9 @@ export function resetBoard(
     answerRevealed: false,
     dailyDoubleWager: null,
     dailyDoubleRevealed: false,
+    clueTimedOutTeamIds: [],
+    turnNotice: null,
+    activeTeamIndex: 0,
     finalRevealed: false,
     teams: resetScores
       ? state.teams.map((t) => ({ ...t, score: 0 }))
@@ -330,7 +441,7 @@ export function setTimerDuration(
     ...state,
     timerDuration: safe,
     timerRemaining: safe,
-    timerRunning: false,
+    timerRunning: Boolean(state.activeClue && state.dailyDoubleRevealed && !state.answerRevealed && state.timerRunning),
     lastUpdated: Date.now(),
   };
 }
@@ -363,12 +474,7 @@ export function resetTimer(state: LiveSessionState): LiveSessionState {
 export function tickTimer(state: LiveSessionState): LiveSessionState {
   if (!state.timerRunning) return state;
   if (state.timerRemaining <= 1) {
-    return {
-      ...state,
-      timerRemaining: 0,
-      timerRunning: false,
-      lastUpdated: Date.now(),
-    };
+    return advanceToNextTeamForClue(state, 'timeout');
   }
   return {
     ...state,
