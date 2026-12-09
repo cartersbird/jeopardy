@@ -74,6 +74,25 @@ describe('starterGame (Old Testament Doctrinal Mastery)', () => {
       expect(corpus).toContain(ref);
     }
   });
+
+  it('uses explicit ____ blanks for Complete prompts and avoids vague placeholder wording', () => {
+    const game = createStarterGame();
+    const allClues = [
+      ...game.round1.categories.flatMap((c) => c.clues),
+      ...game.round2.categories.flatMap((c) => c.clues),
+    ];
+
+    const vaguePattern =
+      /\b(this (place|event|reason|commandment|patriarch|leader|woman|heritage|vivid|ancient|miraculous|two-part|two-word|specific|absolute|soft)|every one of these|none of this|unto this|did this from|do this to|these two|in these three)\b/i;
+
+    for (const c of allClues) {
+      if (c.clue.startsWith('Complete ')) {
+        expect(c.clue).toContain('____');
+      }
+      expect(c.clue).not.toMatch(vaguePattern);
+    }
+    expect(game.finalJeopardy.clue).toContain('____');
+  });
 });
 
 describe('gameReducer', () => {
@@ -274,7 +293,7 @@ describe('serialization (JSON & CSV)', () => {
     expect(imported.game?.round1.categories).toHaveLength(6);
     expect(imported.game?.round2.categories).toHaveLength(6);
     expect(imported.game?.round1.categories[0].clues[0].answer).toBe(
-      'What are immortality and eternal life? (Moses 1:39)'
+      'immortality; eternal life (Moses 1:39)'
     );
     expect(imported.game?.round1.categories[5].clues[1].media?.type).toBe('image');
   });

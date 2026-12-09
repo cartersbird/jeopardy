@@ -111,11 +111,11 @@ function makeClue(
 
 export function createStarterGame(): JeopardyGame {
   return {
-    id: 'ot-doctrinal-mastery-v1',
+    id: 'ot-doctrinal-mastery-v2',
     title: 'Old Testament Doctrinal Mastery',
     description:
       '2-round, 60-clue Seminary trivia covering the full text of all 24 Old Testament Doctrinal Mastery passages (Moses 1:39 through Malachi 4:5–6).',
-    updatedAt: '2026-12-07T00:00:00.000Z',
+    updatedAt: '2026-12-09T00:00:00.000Z',
     defaultTeams: ['Team 1', 'Team 2', 'Team 3'],
     round1: {
       title: 'Jeopardy!',
@@ -127,32 +127,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c1-1',
               200,
-              'In Moses 1:39, God declares His work and His glory is "to bring to pass" these two grand outcomes for man.',
-              'What are immortality and eternal life? (Moses 1:39)'
+              'Complete Moses 1:39: "For behold, this is my work and my glory—to bring to pass the ____ and ____ of man."',
+              'immortality; eternal life (Moses 1:39)'
             ),
             makeClue(
               'r1-c1-2',
               400,
-              'In Genesis 1:26–27, beyond creating humanity in His own image and likeness, God gave man dominion over the fish of the sea, fowl of the air, cattle, all the earth, and every one of these creatures.',
-              'What is "every creeping thing that creepeth upon the earth"? (Genesis 1:26)'
+              'Complete Genesis 1:26: "...let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every ____ that creepeth upon the earth."',
+              'creeping thing (Genesis 1:26)'
             ),
             makeClue(
               'r1-c1-3',
               600,
-              'Before a man cleaves unto his wife so that they become "one flesh," Genesis 2:24 teaches he shall first leave these two people.',
-              'Who are his father and his mother? (Genesis 2:24)'
+              'Complete Genesis 2:24: "Therefore shall a man leave ____ and ____, and shall cleave unto his wife: and they shall be one flesh."',
+              'his father; his mother (Genesis 2:24)'
             ),
             makeClue(
               'r1-c1-4',
               800,
-              'Standing among the premortal "noble and great ones" in Abraham 3:22–23, God said "These I will make my ____," and told Abraham he was chosen before this event.',
-              'What are "my rulers" and before he was born? (Abraham 3:22–23)'
+              'Complete Abraham 3:23: "These I will make my ____ ... Abraham, thou art one of them; thou wast chosen before ____."',
+              'rulers; thou wast born (Abraham 3:23)'
             ),
             makeClue(
               'r1-c1-5',
               1000,
-              'In Jeremiah 1:4–5, before Jeremiah came forth out of the womb, the Lord performed these three distinct actions toward him: He ____ him, ____ him, and ____ him a prophet unto the nations.',
-              'What are knew, sanctified, and ordained? (Jeremiah 1:5)'
+              'Complete Jeremiah 1:5: "Before I formed thee in the belly I ____ thee; and before thou camest forth out of the womb I ____ thee, and I ____ thee a prophet unto the nations."',
+              'knew; sanctified; ordained (Jeremiah 1:5)'
             ),
           ],
         },
@@ -163,32 +163,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c2-1',
               200,
-              'In Exodus 20:12, honoring your father and your mother carries this specific covenant promise.',
-              'What is "that thy days may be long upon the land which the Lord thy God giveth thee"? (Exodus 20:12)'
+              'Complete Exodus 20:12: "Honour thy father and thy mother: that ____ upon the land which the Lord thy God giveth thee."',
+              'thy days may be long (Exodus 20:12)'
             ),
             makeClue(
               'r1-c2-2',
               400,
-              'In Moses 7:18, besides being "of one heart and one mind," the people of Zion dwelt in righteousness and had none of this among them.',
-              'What is "no poor among them"? (Moses 7:18)'
+              'Complete Moses 7:18: "And the Lord called his people Zion, because they were of one heart and one mind, and dwelt in ____; and there was ____ among them."',
+              'righteousness; no poor (Moses 7:18)'
             ),
             makeClue(
               'r1-c2-3',
               600,
-              'Before asking "how then can I do this great wickedness, and sin against God?" in Genesis 39:9, Joseph reminded Potiphar’s wife that her husband kept back nothing from him except her—for this reason.',
-              'What is "because thou art his wife"? (Genesis 39:9)'
+              'Complete Genesis 39:9: "...neither hath he kept back any thing from me but thee, because ____: how then can I do this great wickedness, and sin against God?"',
+              'thou art his wife (Genesis 39:9)'
             ),
             makeClue(
               'r1-c2-4',
               800,
-              'In Joshua 24:15, Joshua challenges Israel to choose between serving the Lord, the gods their fathers served on the other side of the flood, or the gods of this people in whose land they dwelt.',
-              'Who are the Amorites? (Joshua 24:15)'
+              'Complete Joshua 24:15: "...whether the gods which your fathers served that were on the other side of the flood, or the gods of the ____, in whose land ye dwell..."',
+              'Amorites (Joshua 24:15)'
             ),
             makeClue(
               'r1-c2-5',
               1000,
-              'At the close of Abraham 2:11, the Lord promises that all families of the earth shall be blessed with the blessings of the Gospel—explicitly defined as these two blessings.',
-              'What are "the blessings of salvation, even of life eternal"? (Abraham 2:11)'
+              'Complete Abraham 2:11: "...shall all the families of the earth be blessed, even with the blessings of the Gospel, which are the blessings of ____, even of ____."',
+              'salvation; life eternal (Abraham 2:11)'
             ),
           ],
         },
@@ -199,32 +199,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c3-1',
               200,
-              'Isaiah 1:18 opens with the Lord’s invitation, "Come now, and let us ____ together," and pairs scarlet/snow with crimson and this soft white material.',
-              'What are "reason" and "wool"? (Isaiah 1:18)'
+              'Complete Isaiah 1:18: "Come now, and let us ____ together, saith the Lord: though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as ____."',
+              'reason; wool (Isaiah 1:18)'
             ),
             makeClue(
               'r1-c3-2',
               400,
-              'Immediately after pronouncing woe on those "that call evil good, and good evil," Isaiah 5:20 names these two other pairs of opposites that the wicked reverse.',
-              'What are darkness/light and bitter/sweet? (Isaiah 5:20)'
+              'Complete Isaiah 5:20: "Woe unto them that call evil good, and good evil; that put ____ for ____, and light for darkness; that put ____ for ____, and sweet for bitter!"',
+              'darkness / light; bitter / sweet (Isaiah 5:20)'
             ),
             makeClue(
               'r1-c3-3',
               600,
-              'Isaiah 53:5 testifies that the Messiah was wounded for our transgressions and bruised for our iniquities, and declares "with ____ we are healed."',
-              'What are "his stripes"? (Isaiah 53:5)'
+              'Complete Isaiah 53:5: "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with ____ we are healed."',
+              'his stripes (Isaiah 53:5)'
             ),
             makeClue(
               'r1-c3-4',
               800,
-              'Beyond feeding the hungry and clothing the naked, Isaiah 58:6 defines the Lord’s chosen fast as loosing the bands of wickedness, undoing heavy burdens, letting the oppressed go free, and breaking every one of these.',
-              'What is "every yoke"? (Isaiah 58:6)'
+              'Complete Isaiah 58:6: "Is not this the fast that I have chosen? to loose the bands of wickedness, to undo the heavy burdens, and to let the oppressed go free, and that ye break ____?"',
+              'every yoke (Isaiah 58:6)'
             ),
             makeClue(
               'r1-c3-5',
               1000,
-              'Because the people removed their heart far from God and taught fear of Him "by the precept of men," Isaiah 29:14 warns these two things will happen to the wisdom of their wise men and understanding of their prudent men.',
-              'What are "perish" and "be hid"? (Isaiah 29:14)'
+              'Complete Isaiah 29:14: "...even a marvellous work and a wonder: for the wisdom of their wise men shall ____, and the understanding of their prudent men shall be ____."',
+              'perish; hid (Isaiah 29:14)'
             ),
           ],
         },
@@ -235,32 +235,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c4-1',
               200,
-              'Before promising that the Lord God "revealeth his secret unto his servants the prophets," Amos 3:7 begins with this absolute declaration.',
-              'What is "Surely the Lord God will do nothing"? (Amos 3:7)'
+              'Complete Amos 3:7: "Surely the Lord God ____, but he revealeth his secret unto his servants the prophets."',
+              'will do nothing (Amos 3:7)'
             ),
             makeClue(
               'r1-c4-2',
               400,
-              'At the end of seven days in Ezekiel 3:16–17, the Lord appointed Ezekiel a "watchman unto the house of Israel" and gave him this two-part duty.',
-              'What is "hear the word at my mouth, and give them warning from me"? (Ezekiel 3:17)'
+              'Complete Ezekiel 3:17: "Son of man, I have made thee a watchman unto the house of Israel: therefore ____ at my mouth, and ____ from me."',
+              'hear the word; give them warning (Ezekiel 3:17)'
             ),
             makeClue(
               'r1-c4-3',
               600,
-              'In Ezekiel 37:15–17, the Lord commanded Ezekiel to write on one stick for Judah and on a second stick for Joseph—specifically called the stick of this tribe—before joining them into one.',
-              'What is the stick of Ephraim? (Ezekiel 37:16–17)'
+              'Complete Ezekiel 37:16: "...take thee one stick, and write upon it, For Judah... then take another stick, and write upon it, For Joseph, the stick of ____..."',
+              'Ephraim (Ezekiel 37:16)'
             ),
             makeClue(
               'r1-c4-4',
               800,
-              'In Daniel 2:45, the stone cut out of the mountain without hands broke in pieces all five materials of Nebuchadnezzar’s dream statue—name all five.',
-              'What are iron, brass, clay, silver, and gold? (Daniel 2:45)'
+              'Complete Daniel 2:45 by naming all five materials: "...the stone was cut out of the mountain without hands, and that it brake in pieces the ____, the ____, the ____, the ____, and the ____"',
+              'iron, brass, clay, silver, and gold (Daniel 2:45)'
             ),
             makeClue(
               'r1-c4-5',
               1000,
-              'In Malachi 4:5–6, Elijah returns before "the great and dreadful day of the Lord" to turn the hearts of fathers and children—otherwise, verse 6 warns God would do this to the earth.',
-              'What is "smite the earth with a curse"? (Malachi 4:5–6)'
+              'Complete Malachi 4:6: "And he shall turn the heart of the fathers to the children, and the heart of the children to their fathers, lest I come and ____."',
+              'smite the earth with a curse (Malachi 4:6)'
             ),
           ],
         },
@@ -271,32 +271,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c5-1',
               200,
-              'Alongside trusting in the Lord with all thine heart, Proverbs 3:5 counsels us to "lean not" unto this.',
-              'What is "thine own understanding"? (Proverbs 3:5–6)'
+              'Complete Proverbs 3:5: "Trust in the Lord with all thine heart; and lean not unto ____."',
+              'thine own understanding (Proverbs 3:5)'
             ),
             makeClue(
               'r1-c5-2',
               400,
-              'Before asking "or who shall stand in his holy place?", Psalm 24:3 opens with this parallel question.',
-              'What is "Who shall ascend into the hill of the Lord?" (Psalm 24:3)'
+              'Complete Psalm 24:3: "Who shall ascend into ____? or who shall stand in his holy place?"',
+              'the hill of the Lord (Psalm 24:3)'
             ),
             makeClue(
               'r1-c5-3',
               600,
-              'In Malachi 3:10, the Lord invites Israel to "prove me now herewith" by bringing all the tithes into this place "that there may be meat in mine house."',
-              'What is "the storehouse"? (Malachi 3:10)'
+              'Complete Malachi 3:10: "Bring ye all the tithes into ____, that there may be meat in mine house, and prove me now herewith, saith the Lord of hosts..."',
+              'the storehouse (Malachi 3:10)'
             ),
             makeClue(
               'r1-c5-4',
               800,
-              'If we call the Sabbath a delight—not doing our own ways, finding our own pleasure, or speaking our own words—Isaiah 58:14 promises we will ride upon the high places of the earth and be fed with this heritage.',
-              'What is "the heritage of Jacob thy father"? (Isaiah 58:14)'
+              'Complete Isaiah 58:14: "Then shalt thou delight thyself in the Lord; and I will cause thee to ride upon the high places of the earth, and feed thee with ____..."',
+              'the heritage of Jacob thy father (Isaiah 58:14)'
             ),
             makeClue(
               'r1-c5-5',
               1000,
-              'Exodus 20:10 extends Sabbath rest not only to you, your son, and your daughter, but also names these four additional household or community members.',
-              'Who/what are your manservant, maidservant, cattle, and the stranger within thy gates? (Exodus 20:10)'
+              'Complete Exodus 20:10: "...in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy ____, nor thy ____, nor thy ____, nor thy ____ that is within thy gates:"',
+              'manservant, maidservant, cattle, stranger (Exodus 20:10)'
             ),
           ],
         },
@@ -307,8 +307,8 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c6-1',
               200,
-              'Identify this Old Testament Doctrinal Mastery reference.',
-              'What is Psalm 24:3–4?',
+              'Which Old Testament Doctrinal Mastery reference is quoted above?',
+              'Psalm 24:3–4',
               {
                 quote:
                   '“Who shall ascend into the hill of the Lord? ... who hath not lifted up his soul unto vanity, nor sworn deceitfully.”',
@@ -317,8 +317,8 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c6-2',
               400,
-              'Identify the exact Doctrinal Mastery reference depicting these two inscribed sticks becoming one in the prophet’s hand.',
-              'What is Ezekiel 37:15–17?',
+              'Which Old Testament Doctrinal Mastery reference describes the stick of Judah and the stick of Joseph (Ephraim) becoming "one in thine hand"?',
+              'Ezekiel 37:15–17',
               {
                 media: {
                   type: 'image',
@@ -330,18 +330,18 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c6-3',
               600,
-              'Identify this Old Testament Doctrinal Mastery reference.',
-              'What is Genesis 39:9?',
+              'Which Old Testament Doctrinal Mastery reference is quoted above?',
+              'Genesis 39:9',
               {
                 quote:
-                  '“There is none greater in this house than I; neither hath he kept back any thing from me but thee...”',
+                  '“There is none greater in this house than I; neither hath he kept back any thing from me but thee, because thou art his wife...”',
               }
             ),
             makeClue(
               'r1-c6-4',
               800,
-              'Identify the exact Doctrinal Mastery reference interpreting this dream of a stone cut without hands shattering a five-metal statue.',
-              'What is Daniel 2:44–45?',
+              'Which Old Testament Doctrinal Mastery reference describes a stone cut out of the mountain without hands breaking in pieces the iron, brass, clay, silver, and gold?',
+              'Daniel 2:44–45',
               {
                 media: {
                   type: 'image',
@@ -353,8 +353,8 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r1-c6-5',
               1000,
-              'Identify this Pearl of Great Price Doctrinal Mastery reference.',
-              'What is Abraham 2:9–11?',
+              'Which Pearl of Great Price Doctrinal Mastery reference is quoted above?',
+              'Abraham 2:9–11',
               {
                 quote:
                   '“And I will bless them that bless thee, and curse them that curse thee; and in thee (that is, in thy Priesthood) and in thy seed...”',
@@ -374,32 +374,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c1-1',
               400,
-              'In Exodus 20:7, the Lord warns He "will not hold him guiltless" who breaks this commandment.',
-              'What is taking the name of the Lord thy God in vain? (Exodus 20:7)'
+              'Complete Exodus 20:7: "Thou shalt not ____; for the Lord will not hold him guiltless that taketh his name in vain."',
+              'take the name of the Lord thy God in vain (Exodus 20:7)'
             ),
             makeClue(
               'r2-c1-2',
               800,
-              'Exodus 20:4 forbids making any graven image or likeness of anything located in these three realms.',
-              'What are heaven above, the earth beneath, and the water under the earth? (Exodus 20:4)'
+              'Complete Exodus 20:4: "Thou shalt not make unto thee any graven image, or any likeness of any thing that is in ____, or that is in ____, or that is in ____:"',
+              'heaven above; the earth beneath; the water under the earth (Exodus 20:4)'
             ),
             makeClue(
               'r2-c1-3',
               1200,
-              'While iniquity is visited unto the third and fourth generation of those who hate God, Exodus 20:6 promises mercy unto this many of those who love Him and keep His commandments.',
-              'What is "thousands"? (Exodus 20:6)'
+              'Complete Exodus 20:5–6: "...visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; And shewing mercy unto ____ of them that love me, and keep my commandments."',
+              'thousands (Exodus 20:6)'
             ),
             makeClue(
               'r2-c1-4',
               1600,
-              'Exodus 20:11 grounds the Sabbath commandment in what the Lord made in six days ("heaven and earth, the ____, and all that in them is") before doing this on the seventh day.',
-              'What are "the sea" and "rested the seventh day" (hallowing it)? (Exodus 20:11)'
+              'Complete Exodus 20:11: "For in six days the Lord made heaven and earth, the ____, and all that in them is, and ____ the seventh day: wherefore the Lord blessed the sabbath day, and ____ it."',
+              'sea; rested; hallowed (Exodus 20:11)'
             ),
             makeClue(
               'r2-c1-5',
               2000,
-              'Exodus 20:17 lists six specific things of a neighbor we must not covet before "nor any thing that is thy neighbour’s"—name at least four.',
-              'What are his house, wife, manservant, maidservant, ox, and ass? (Exodus 20:17)'
+              'Complete Exodus 20:17 (name at least 4 of the 6 blanks): "Thou shalt not covet thy neighbour’s ____, thou shalt not covet thy neighbour’s ____, nor his ____, nor his ____, nor his ____, nor his ____, nor any thing that is thy neighbour’s."',
+              'house, wife, manservant, maidservant, ox, ass (Exodus 20:17)'
             ),
           ],
         },
@@ -410,32 +410,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c2-1',
               400,
-              'After "He that hath clean hands, and a pure heart," Psalm 24:4 lists two things that righteous person has NOT done—name both.',
-              'What are "not lifted up his soul unto vanity" and "nor sworn deceitfully"? (Psalm 24:4)'
+              'Complete Psalm 24:4: "He that hath clean hands, and a pure heart; who hath not ____, nor ____."',
+              'lifted up his soul unto vanity; sworn deceitfully (Psalm 24:4)'
             ),
             makeClue(
               'r2-c2-2',
               800,
-              'Before verse 4 says "Surely he hath borne our griefs," Isaiah 53:3 calls the Messiah "a man of sorrows, and acquainted with grief" and says men did this from Him.',
-              'What is "hid as it were our faces from him" (and despised / esteemed him not)? (Isaiah 53:3)'
+              'Complete Isaiah 53:3: "He is despised and rejected of men; a man of sorrows, and acquainted with grief: and we ____ from him; he was despised, and we ____ him not."',
+              'hid as it were our faces; esteemed (Isaiah 53:3)'
             ),
             makeClue(
               'r2-c2-3',
               1200,
-              'Beyond dealing bread to the hungry and covering the naked, Isaiah 58:7 asks if a proper fast brings "the poor that are cast out" to thy house and says not to hide thyself from this.',
-              'What is "thine own flesh"? (Isaiah 58:7)'
+              'Complete Isaiah 58:7: "Is it not to deal thy bread to the hungry, and that thou bring the poor that are cast out to thy house? when thou seest the naked, that thou cover him; and that thou hide not thyself from ____?"',
+              'thine own flesh (Isaiah 58:7)'
             ),
             makeClue(
               'r2-c2-4',
               1600,
-              'Before promising the windows of heaven in verse 10, Malachi 3:8 asks "Will a man rob God?" and answers that the nation robbed Him in tithes and these.',
-              'What are "offerings" ("In tithes and offerings")? (Malachi 3:8)'
+              'Complete Malachi 3:8: "Will a man rob God? Yet ye have robbed me. But ye say, Wherein have we robbed thee? In ____ and ____."',
+              'tithes; offerings (Malachi 3:8)'
             ),
             makeClue(
               'r2-c2-5',
               2000,
-              'Isaiah 53:4 notes "yet we did esteem him stricken, smitten of God, and afflicted," while verse 5 declares "the ____ of our peace was upon him."',
-              'What is "chastisement"? (Isaiah 53:5)'
+              'Complete Isaiah 53:4–5: "...yet we did esteem him stricken, smitten of God, and afflicted. But he was wounded for our transgressions, he was bruised for our iniquities: the ____ of our peace was upon him..."',
+              'chastisement (Isaiah 53:5)'
             ),
           ],
         },
@@ -446,32 +446,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c3-1',
               400,
-              'Speaking to all the tribes of Israel in Joshua 24:15, this leader declared, "but as for me and my house, we will serve the Lord."',
-              'Who is Joshua (speaking to Israel)? (Joshua 24:15)'
+              'In Joshua 24:15, who declared "but as for me and my house, we will serve the Lord," and to whom was he speaking?',
+              'Joshua, speaking to the tribes of Israel (Joshua 24:15)'
             ),
             makeClue(
               'r2-c3-2',
               800,
-              'In Genesis 39:9, this Hebrew servant in Egypt asked "how then can I do this great wickedness, and sin against God?" when speaking to this woman.',
-              'Who is Joseph, speaking to Potiphar’s wife? (Genesis 39:9)'
+              'In Genesis 39:9, who asked "how then can I do this great wickedness, and sin against God?"—and to whom was he speaking?',
+              'Joseph, speaking to Potiphar’s wife (Genesis 39:9)'
             ),
             makeClue(
               'r2-c3-3',
               1200,
-              'Standing among premortal spirits in Abraham 3:23, God directly told this patriarch, "thou art one of them; thou wast chosen before thou wast born."',
-              'Who is Abraham? (Abraham 3:23)'
+              'Complete Abraham 3:23 by naming the patriarch God addressed: "____, thou art one of them; thou wast chosen before thou wast born."',
+              'Abraham (Abraham 3:23)'
             ),
             makeClue(
               'r2-c3-4',
               1600,
-              'In Daniel 2:45, Daniel assured this Babylonian monarch that "the dream is certain, and the interpretation thereof sure."',
-              'Who is King Nebuchadnezzar? (Daniel 2:45)'
+              'In Daniel 2:45, Daniel tells "the king" that "the dream is certain, and the interpretation thereof sure." Which Babylonian king was Daniel speaking to?',
+              'King Nebuchadnezzar (Daniel 2:45)'
             ),
             makeClue(
               'r2-c3-5',
               2000,
-              'When appointing Ezekiel as a watchman unto the house of Israel in Ezekiel 3:17, the Lord addressed him by this two-word title.',
-              'What is "Son of man"? (Ezekiel 3:17)'
+              'Complete the title the Lord uses for Ezekiel in Ezekiel 3:17: "____ of ____, I have made thee a watchman unto the house of Israel..."',
+              'Son of man (Ezekiel 3:17)'
             ),
           ],
         },
@@ -482,32 +482,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c4-1',
               400,
-              'Fill in the missing verb from Proverbs 3:6: "In all thy ways ____ him, and he shall direct thy paths."',
-              'What is "acknowledge"? (Proverbs 3:6)'
+              'Complete Proverbs 3:6: "In all thy ways ____ him, and he shall direct thy paths."',
+              'acknowledge (Proverbs 3:6)'
             ),
             makeClue(
               'r2-c4-2',
               800,
-              'Fill in the missing noun from Isaiah 29:13: "Forasmuch as this people draw near me with their mouth, and with their lips do honour me, but have removed their ____ far from me..."',
-              'What is "heart"? (Isaiah 29:13)'
+              'Complete Isaiah 29:13: "Forasmuch as this people draw near me with their mouth, and with their lips do honour me, but have removed their ____ far from me, and their fear toward me is taught by the ____ of men:"',
+              'heart; precept (Isaiah 29:13)'
             ),
             makeClue(
               'r2-c4-3',
               1200,
-              'Fill in the missing pair from Genesis 1:27: "So God created man in his own image, in the image of God created he him; ____ and ____ created he them."',
-              'What are "male and female"? (Genesis 1:27)'
+              'Complete Genesis 1:27: "So God created man in his own image, in the image of God created he him; ____ and ____ created he them."',
+              'male; female (Genesis 1:27)'
             ),
             makeClue(
               'r2-c4-4',
               1600,
-              'Fill in the missing two words from Isaiah 58:13: "...and call the sabbath a delight, the ____ of the Lord, ____..."',
-              'What are "holy" and "honourable"? (Isaiah 58:13)'
+              'Complete Isaiah 58:13: "...and call the sabbath a delight, the ____ of the Lord, ____; and shalt honour him..."',
+              'holy; honourable (Isaiah 58:13)'
             ),
             makeClue(
               'r2-c4-5',
               2000,
-              'Fill in the missing two verbs from Daniel 2:44: "...and the kingdom shall not be left to other people, but it shall ____ in pieces and ____ all these kingdoms, and it shall stand for ever."',
-              'What are "break" and "consume"? (Daniel 2:44)'
+              'Complete Daniel 2:44: "...and the kingdom shall not be left to other people, but it shall ____ in pieces and ____ all these kingdoms, and it shall stand for ever."',
+              'break; consume (Daniel 2:44)'
             ),
           ],
         },
@@ -518,14 +518,14 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c5-1',
               400,
-              'Name all four color or material images in Isaiah 1:18—two representing sin and two representing cleansing.',
-              'What are scarlet & crimson (sin), and snow & wool (cleansed)? (Isaiah 1:18)'
+              'Complete all four blanks in Isaiah 1:18: "...though your sins be as ____, they shall be as white as ____; though they be red like ____, they shall be as ____."',
+              'scarlet, snow, crimson, wool (Isaiah 1:18)'
             ),
             makeClue(
               'r2-c5-2',
               800,
-              'Shown here, this vivid architectural metaphor in Malachi 3:10 describes how the Lord pours out blessings so abundant "there shall not be room enough to receive it."',
-              'What are "the windows of heaven"? (Malachi 3:10)',
+              'Complete Malachi 3:10: "...if I will not open you ____, and pour you out a blessing, that there shall not be room enough to receive it."',
+              'the windows of heaven (Malachi 3:10)',
               {
                 media: {
                   type: 'image',
@@ -537,20 +537,20 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c5-3',
               1200,
-              'In Ezekiel 3:17, this ancient city-wall sentry symbolizes a prophet’s duty to hear the word at God’s mouth and warn Israel.',
-              'What is a "watchman"? (Ezekiel 3:17)'
+              'Complete Ezekiel 3:17: "Son of man, I have made thee a ____ unto the house of Israel: therefore hear the word at my mouth, and give them warning from me."',
+              'watchman (Ezekiel 3:17)'
             ),
             makeClue(
               'r2-c5-4',
               1600,
-              'Alongside "the bands of wickedness" and "heavy burdens," Isaiah 58:6 says a proper fast breaks every one of these wooden harnesses.',
-              'What is a "yoke"? (Isaiah 58:6)'
+              'Complete Isaiah 58:13: "If thou turn away thy ____ from the sabbath, from doing thy pleasure on my holy day..."',
+              'foot (Isaiah 58:13)'
             ),
             makeClue(
               'r2-c5-5',
               2000,
-              'In Daniel 2:45, the stone representing God’s eternal kingdom is cut out of the mountain in this miraculous way.',
-              'What is "without hands"? (Daniel 2:45)'
+              'Complete Daniel 2:45: "Forasmuch as thou sawest that the stone was cut out of the mountain ____..."',
+              'without hands (Daniel 2:45)'
             ),
           ],
         },
@@ -561,32 +561,32 @@ export function createStarterGame(): JeopardyGame {
             makeClue(
               'r2-c6-1',
               400,
-              'Which Doctrinal Mastery passage defines Zion with four marks: one heart, one mind, dwelling in righteousness, and no poor among them?',
-              'What is Moses 7:18?'
+              'Which Doctrinal Mastery reference teaches that the Lord called His people Zion because they were "of one heart and one mind, and dwelt in righteousness; and there was no poor among them"?',
+              'Moses 7:18'
             ),
             makeClue(
               'r2-c6-2',
               800,
-              'Which two Pearl of Great Price Doctrinal Mastery passages teach about our premortal spirit organization AND God’s overarching work and glory?',
-              'What are Abraham 3:22–23 and Moses 1:39?'
+              'Which two Pearl of Great Price Doctrinal Mastery references teach that intelligences "were organized before the world was" AND that God’s work and glory is "to bring to pass the immortality and eternal life of man"?',
+              'Abraham 3:22–23 and Moses 1:39'
             ),
             makeClue(
               'r2-c6-3',
               1200,
-              'Which Doctrinal Mastery passage teaches both that all who receive the Gospel are accounted Abraham’s seed and that all families of the earth will be blessed through his Priesthood?',
-              'What is Abraham 2:9–11?'
+              'Which Doctrinal Mastery reference promises that as many as receive the Gospel "shall be accounted thy seed" and that through Abraham’s Priesthood "shall all the families of the earth be blessed"?',
+              'Abraham 2:9–11'
             ),
             makeClue(
               'r2-c6-4',
               1600,
-              'Which two Doctrinal Mastery passages from Isaiah chapter 58 teach respectively about a proper fast and honoring the Sabbath day?',
-              'What are Isaiah 58:6–7 and Isaiah 58:13–14?'
+              'Which two Doctrinal Mastery references in Isaiah chapter 58 teach respectively about the Lord’s chosen fast and calling "the sabbath a delight"?',
+              'Isaiah 58:6–7 and Isaiah 58:13–14'
             ),
             makeClue(
               'r2-c6-5',
               2000,
-              'Which closing two verses of the Old Testament foretell Elijah returning to turn the hearts of fathers and children before the great and dreadful day of the Lord?',
-              'What is Malachi 4:5–6?'
+              'Which Doctrinal Mastery reference promises that God will send "Elijah the prophet before the coming of the great and dreadful day of the Lord" to turn the heart of the fathers to the children, and the heart of the children to their fathers?',
+              'Malachi 4:5–6'
             ),
           ],
         },
@@ -595,8 +595,8 @@ export function createStarterGame(): JeopardyGame {
     finalJeopardy: {
       enabled: false,
       category: 'THE PLAN OF SALVATION',
-      clue: 'Combining Moses 1:39 and Abraham 3:22–23, God revealed His work and glory ("to bring to pass the immortality and eternal life of man") and stood among these premortal spirits—whom He saw were good—declaring "These I will make my rulers."',
-      answer: 'Who are "the noble and great ones" (intelligences/spirits)?',
+      clue: 'Complete Abraham 3:22: "Now the Lord had shown unto me, Abraham, the intelligences that were organized before the world was; and among all these there were many of the ____ and ____ ones;"',
+      answer: 'noble and great (Abraham 3:22)',
     },
   };
 }

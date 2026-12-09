@@ -340,6 +340,15 @@
   font-size: clamp(1.15rem, 2.3vw, 2.1rem);
 }
 
+.clue-blank {
+  display: inline-block;
+  min-inline-size: 4.5ch;
+  border-bottom: 3px solid var(--j-gold);
+  margin-inline: 0.12em;
+  transform: translateY(-0.08em);
+  vertical-align: baseline;
+}
+
 @supports (font-size: 1cqi) {
   .clue-stage-text--compact {
     font-size: clamp(1.1rem, min(2.6cqi, 4.4cqb), 2.25rem);

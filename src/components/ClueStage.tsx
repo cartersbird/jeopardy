@@ -40,6 +40,17 @@ interface ClueStageProps {
   onRevealDailyDouble?: () => void;
 }
 
+function renderClueWithBlanks(text: string) {
+  const parts = text.split(/(_{3,})/g);
+  return parts.map((part, idx) =>
+    /^_{3,}$/.test(part) ? (
+      <span key={idx} className="clue-blank" aria-label="blank" />
+    ) : (
+      part
+    )
+  );
+}
+
 export function ClueStage({
   categoryTitle,
   clue,
@@ -145,7 +156,7 @@ export function ClueStage({
             {clue.quote && <blockquote className="clue-stage-quote">{clue.quote}</blockquote>}
 
             <p className={`clue-stage-text ${hasMedia ? 'clue-stage-text--compact' : ''}`}>
-              {clue.clue}
+              {renderClueWithBlanks(clue.clue)}
             </p>
 
             {clue.media && clue.media.type === 'image' && clue.media.url && (

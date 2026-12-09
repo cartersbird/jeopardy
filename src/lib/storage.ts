@@ -26,8 +26,8 @@ function hasStorage(): boolean {
   }
 }
 
-const LEGACY_STARTER_ID = 'starter-classic-showcase';
-const CURRENT_STARTER_ID = 'ot-doctrinal-mastery-v1';
+const LEGACY_STARTER_IDS = new Set(['starter-classic-showcase', 'ot-doctrinal-mastery-v1']);
+const CURRENT_STARTER_ID = 'ot-doctrinal-mastery-v2';
 
 export function loadGames(): JeopardyGame[] {
   if (!hasStorage()) {
@@ -51,9 +51,9 @@ export function loadGames(): JeopardyGame[] {
     const hasCurrentStarter = games.some((g) => g.id === CURRENT_STARTER_ID);
     if (!hasCurrentStarter) {
       const starter = createStarterGame();
-      const hasLegacyStarter = games.some((g) => g.id === LEGACY_STARTER_ID);
+      const hasLegacyStarter = games.some((g) => LEGACY_STARTER_IDS.has(g.id));
       const migrated = hasLegacyStarter
-        ? games.map((g) => (g.id === LEGACY_STARTER_ID ? starter : g))
+        ? games.map((g) => (LEGACY_STARTER_IDS.has(g.id) ? starter : g))
         : [starter, ...games];
       saveGames(migrated);
       return migrated;
@@ -114,7 +114,7 @@ export function loadLiveSession(): LiveSessionState | null {
     const raw = window.localStorage.getItem(SESSION_STORAGE_KEY);
     if (!raw) return null;
     const session = JSON.parse(raw) as LiveSessionState;
-    if (session?.game?.id === LEGACY_STARTER_ID) {
+    if (session?.game?.id && LEGACY_STARTER_IDS.has(session.game.id)) {
       window.localStorage.removeItem(SESSION_STORAGE_KEY);
       return null;
     }
